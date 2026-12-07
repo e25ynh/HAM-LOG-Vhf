@@ -388,7 +388,7 @@ header{border-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac
 .oah{color:#60a5fa;font-weight:600;font-size:14px;margin-bottom:6px;display:flex;gap:8px}.oah span{margin-left:auto;font-weight:400;color:#7f97b2;font-size:12px}.oar{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}.oar span{color:#7f97b2}.oar b{font-weight:600}
 .oaw{max-height:calc(100vh - 640px);min-height:120px;overflow:auto}.oa .dst td.rf{color:#f87171}.oa .dst td.nt{color:#93c5fd}
 .oasg{display:flex;align-items:center;gap:12px}.oasg span{color:#7f97b2;font-size:13px}.oasg .bar{flex:1;display:grid;grid-template-columns:repeat(30,1fr);gap:2px}.oasg .bar i{height:14px;border-radius:1px}.oasg b{font:600 18px ui-monospace,monospace}.oasg em{color:#7dd3fc;font-size:13px}
-.dstop{display:flex;align-items:center;gap:12px;flex:1;justify-content:space-between;min-width:0;margin:0 12px}.dstop .mds{display:flex;gap:6px;margin:0 auto}.dstop .mdb{padding:4px 14px;font-size:13px;font-weight:600}.dstop .mdb i{display:inline;font-style:normal}.dstop .sys{display:flex;gap:12px;font-size:12.5px;border:1px solid #1f3a5f;border-radius:8px;padding:5px 10px;white-space:nowrap}.dstop .sys .k1{color:#facc15}.dstop .sys .cpu{color:#7f97b2}
+.dstop{display:flex;align-items:center;gap:12px;flex:1;justify-content:space-between;min-width:0;margin:0 12px}.dstop .mds{display:flex;gap:6px;margin:0 0 0 auto}.dstop .mdb{padding:4px 14px;font-size:13px;font-weight:600}.dstop .mdb i{display:inline;font-style:normal}.dstop .sys{display:flex;gap:12px;font-size:12.5px;border:1px solid #1f3a5f;border-radius:8px;padding:5px 10px;white-space:nowrap}.dstop .sys .k1{color:#facc15}.dstop .sys .cpu{color:#7f97b2}
 .dsd .oa{overflow:hidden}.dsd .oagw{grid-template-rows:minmax(0,1fr)!important;overflow:hidden}.dsd .oagt{height:100%;min-height:0;overflow:hidden}.dsd .oaside{min-height:0;overflow:auto}.dsd .oagt .oaw{min-height:0!important}
 .dsd .oagt .oaw{overflow:hidden!important}.dsd .oa .dst{font-size:15px}.dsd .oa .dst th{font-size:13px}.dsd .oa .dst td{padding:6px 10px}.dsd .dst td.qn{color:#f1f5f9;font-family:var(--font-sans,system-ui);max-width:220px;overflow:hidden;text-overflow:ellipsis}.dsd .dst td.qq{color:#93a8bf;font-family:var(--font-sans,system-ui);max-width:260px;overflow:hidden;text-overflow:ellipsis}
 .as .dst .dir{padding:1px 8px;border-radius:6px;font-size:12px}.as .dst .dir.in{background:#3b2a0c;color:#fbbf24}.as .dst .dir.out{background:#1e3a5f;color:#93c5fd}.as .dst td.x{color:#fca5a5;cursor:pointer}.as .oasg .l{font-weight:600}
@@ -401,6 +401,7 @@ header{border-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac
 .as .oaside{display:flex!important;flex-direction:column;min-height:0}.as .oaside>.oab:last-child{flex:1;min-height:0;overflow:hidden}
 body.nof-nc #nnc,body.nof-asl #nav button[data-t="soon:ASL"],body.nof-ds #nav button[data-t="soon:DSTAR"]{display:none!important}
 .ftp label{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;cursor:pointer}.ftp label input{width:20px;height:20px}.ftp label b{display:block}.ftp label small{color:var(--mu)}
+.dsd .oaside{display:flex!important;flex-direction:column}.dsd .oaside>.oab:last-child{flex:1;min-height:0;overflow:auto}.lkc{border:2px solid #b91c1c!important}.lkc.on{border-color:#22c55e!important}.lkc .oah{display:flex;justify-content:space-between;align-items:center}.lkc .oah em{font-style:normal;font-size:12px;color:#f87171}.lkc.on .oah em{color:#4ade80}.lkc .lkb{display:flex;align-items:baseline;gap:4px;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace}.lkc .lk1{font-size:28px;font-weight:700;color:#94a3b8}.lkc .lk2{font-size:42px;font-weight:800;color:#fbbf24;line-height:1.1}.lkc .lk3{font-size:22px;font-weight:700;background:#1e3a5f;color:#bfdbfe;padding:0 10px;border-radius:6px;margin-left:8px}.lkc .lkno{font-size:26px;color:#64748b}.lkc .lkt{font-size:12px;color:#94a3b8;margin-top:2px}.oas .lnk{color:#4ade80;font-family:ui-monospace,Menlo,Consolas,monospace}
 </style>
 </head>
 <body>
@@ -920,7 +921,7 @@ const R={};for(const k in M)R[M[k]]=k;
 let S={tone:700,auto:true,ch:'mix',dev:'',my:{},ps:[],cur:'',mode:'cq',gr:'',rs:'599',tt:'CQ CQ DE HS0ABC K'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('hlvc')||'{}'))}catch(e){}
 if(S.my&&S.my.wx==='RAIN')S.my.wx='RAINY';
-const VER='1.5 · 2026-12-07';
+const VER='1.6 · 2026-12-07';
 const save=()=>{try{localStorage.setItem('hlvc',JSON.stringify(S))}catch(e){}};
 // ---- editions (รุ่น): Standard=VOICE · Plus=+CW · Pro=+DIGITAL · Ultimate=+SATELLITE ; unlocked by a signed key bound to the callsign ----
 const ED_PUB={"kty":"EC","x":"hkg1ObxqZdpiZk-OK94gIz_Dpkas1auP51b0hriWZDI","y":"uPCAm2i8pWxZ1l1G1659VyDVwU3OmZixiiDqeWo5VqU","crv":"P-256"};
@@ -6373,11 +6374,11 @@ let DST=0;window.DST=0;
 function dsDash(host,el){const PX='http://127.0.0.1:7380/__hlhf_go?t='+encodeURIComponent(host)+'&p=';
  el.innerHTML='<div class="oa">'+
   '<div class="oa3"><div class="oab"><small class="mdm">Pi-Star</small><b class="hs">—</b></div><div class="oab" style="text-align:center"><small>TX / RX</small><b class="fq" style="color:#facc15">—</b></div><div class="oab" style="text-align:right"><small class="utc">UTC</small><b class="oalt">—</b></div></div>'+
-  '<div class="oab oas"><b class="md" style="color:#38bdf8">—</b><i>|</i><span>Target</span><b class="tg" style="color:#facc15">—</b><i>|</i><span>RPT1</span><b class="r1">—</b><span>RPT2</span><b class="r2">—</b><em class="st">RX</em></div>'+
+  '<div class="oab oas"><b class="md" style="color:#38bdf8">—</b><i>|</i><span>Target</span><b class="tg" style="color:#facc15">—</b><i>|</i><span>RPT1</span><b class="r1">—</b><span>RPT2</span><b class="r2">—</b><i>|</i><span>Link</span><b class="lnk">—</b><em class="st">RX</em></div>'+
   '<div class="oaon"><div class="mic">🎙<div class="ml">ผู้พูดล่าสุด</div></div><div style="text-align:center;min-width:0"><div class="cs1">—</div><div class="nm"></div><div class="lc"></div></div><div style="text-align:center"><div class="ml">เวลาพูด</div><div class="tm">--:--</div><button class="sm oalg">บันทึก QSO</button></div></div>'+
   '<div class="oa3"><div class="oab oak"><span>RSSI</span><b class="rs">—</b></div><div class="oab oak"><span>BER</span><b class="be">—</b></div><div class="oab oak"><span>Loss</span><b class="lo">—</b></div></div>'+
   '<div class="oagw"><div class="oab oagt"><div class="oah">Gateway Activity<span class="up"></span></div><div class="lh oaw"><div class="oasm">กำลังดึงข้อมูล …</div></div></div>'+
-  '<div class="oaside"><div class="oab"><div class="oah">ลิงก์ Reflector<span class="lkst"></span></div>'+
+  '<div class="oaside"><div class="oab lkc"><div class="oah">กำลังเชื่อมต่อ<em class="lke">● ไม่ได้ต่อ</em></div><div class="lkv"><div class="lkno">— — —</div></div><div class="lkt"></div></div><div class="oab"><div class="oah">ลิงก์ Reflector<span class="lkst"></span></div>'+
   '<select class="lkr" style="width:100%"><option value="">— เลือก Reflector —</option></select><div style="display:flex;gap:6px;margin-top:6px"><select class="lkm" style="width:60px"></select><button class="pri lkgo sm" style="flex:1">ต่อ</button><button class="lkun sm" style="flex:1">ตัด</button></div><datalist id="dslkl"></datalist>'+
   '<div class="lkpw" hidden style="display:grid;gap:6px;margin-top:6px"><div class="mu" style="font-size:12px">รหัส Admin ของ Pi-Star</div><input class="lku" value="pi-star"><div style="display:flex;gap:6px"><input class="lkp" type="password" placeholder="รหัสผ่าน" style="flex:1;min-width:0"><button class="lkok sm">ตกลง</button></div></div>'+
   '<div class="mu lkmsg" style="font-size:12px;margin-top:4px"></div></div>'+
@@ -6419,10 +6420,10 @@ function dsDash(host,el){const PX='http://127.0.0.1:7380/__hlhf_go?t='+encodeURI
    if(t==='submit'){if(!sub)sub=[n,el.getAttribute('value')||''];continue}if(t==='checkbox'&&!el.hasAttribute('checked'))continue;
    if(el.tagName==='SELECT'){const o=el.querySelector('option[selected]')||el.options[0];if(o)P.set(n,o.value||o.text);continue}P.set(n,el.getAttribute('value')||'')}
   if(sub)P.set(sub[0],sub[1]);
-  let act=LF.act;act=act.replace(/^https?:\/\/[^/]+/,'').replace(/^\/\//,'/');if(!act.startsWith('/'))act='/admin/'+act;
+  let act=LF.act;act=act.replace(/^(https?:)?\/\/[^/]+/,'');act=act.replace(/#.*$/,'');if(!act.startsWith('/'))act='/admin/'+act;
   lmsg(link?'กำลังสั่งต่อ '+ref+' '+mod+' …':'กำลังสั่งตัดลิงก์ …');
-  try{const r=await fetch(BASE+act,{method:'POST',headers:Object.assign({'X-HLHf-T':host,'Content-Type':'application/x-www-form-urlencoded'},auth()),body:P.toString()});
-   if(r.status===401){q('.lkpw').hidden=false;lmsg('ต้องใส่รหัส Admin');return}lmsg(r.ok||r.status===302?(link?'ส่งคำสั่งต่อ '+ref+' '+mod+' แล้ว · รอ Pi-Star เปลี่ยนสักครู่':'ส่งคำสั่งตัดลิงก์แล้ว'):'Pi-Star ตอบ HTTP '+r.status);tick.ri=0}catch(e){lmsg('ส่งคำสั่งไม่ได้ ('+e+')')}};
+  try{let r=null;for(const a of [...new Set([act||'/admin/index.php','/admin/index.php','/admin/'])]){r=await fetch(BASE+a,{method:'POST',headers:Object.assign({'X-HLHf-T':host,'Content-Type':'application/x-www-form-urlencoded'},auth()),body:P.toString()});if(r.status!==404)break}
+   if(r.status===401){q('.lkpw').hidden=false;lmsg('ต้องใส่รหัส Admin');return}lmsg(r.ok||r.status===302?(link?'ส่งคำสั่งต่อ '+ref+' '+mod+' แล้ว · รอ Pi-Star เปลี่ยนสักครู่':'ส่งคำสั่งตัดลิงก์แล้ว'):'Pi-Star ตอบ HTTP '+r.status);tick.ri=Date.now()-26e3;setTimeout(()=>{tick.ri=0},6000)}catch(e){lmsg('ส่งคำสั่งไม่ได้ ('+e+')')}};
  setTimeout(()=>{q('.lkgo').onclick=()=>lkSend(true);q('.lkun').onclick=()=>lkSend(false);q('.lkr').onmousedown=()=>{if(!LF)lkLoad()};
   q('.lkok').onclick=()=>{S.psAuth=btoa(q('.lku').value.trim()+':'+q('.lkp').value);S.psAuthMine=1;save();q('.lkp').value='';lkLoad()};lkLoad()},0);
  const rows=html=>{const d=new DOMParser().parseFromString(html,'text/html'),out=[];for(const t of d.querySelectorAll('table')){let hd=[...t.querySelectorAll('th')].map(x=>x.textContent.trim().toLowerCase());for(const tr of t.querySelectorAll('tr')){const td=[...tr.querySelectorAll('td')];if(td.length<3)continue;const o={_:td.map(x=>x.textContent.replace(/\s+/g,' ').trim()),bg:td.map(x=>(x.getAttribute('style')||'')+' '+(x.className||'')).join(' ')};hd.forEach((h,i)=>{if(td[i])o[h]=o._[i]});out.push(o)}}return out};
@@ -6439,6 +6440,12 @@ function dsDash(host,el){const PX='http://127.0.0.1:7380/__hlhf_go?t='+encodeURI
   else if(!nm&&typeof qrzLookup==='function'&&typeof QZ!=='undefined'&&QZ[c]===undefined&&(typeof qzOn==='function'&&(qzOn()||(typeof hqOn==='function'&&hqOn())))){QZ[c]=null;qrzLookup(c).catch(()=>{})}
   if(live){if(LIVE!==c){LIVE=c;T0=Date.now()}}else{LIVE=null;q('.tm').textContent=(col(o,/dur/)||'--')+(/\d$/.test(col(o,/dur/))?' s':'')}
   q('.oalg').onclick=()=>logIt(c,col(o,/target|dest/))};
+ const showLink=v=>{const m=/(REF|XRF|DCS|XLX)\s*(\d{3})\s*([A-Z])?/i.exec(v||''),bx=q('.lkc');S.dsLk=S.dsLk||{};
+  if(m){const k=(m[1]+m[2]).toUpperCase()+' '+(m[3]||'').toUpperCase();const o=S.dsLk[host];if(!o||o.l!==k){S.dsLk[host]={l:k,t:Date.now()};save()}
+   q('.lkv').innerHTML='<div class="lkb"><span class="lk1">'+m[1].toUpperCase()+'</span><span class="lk2">'+m[2]+'</span>'+(m[3]?'<span class="lk3">'+m[3].toUpperCase()+'</span>':'')+'</div>';
+   q('.lnk').textContent=k.trim();q('.lke').textContent='● Linked';bx.classList.add('on');if(q('.lkr')&&!q('.lkr').value)q('.lkr').dataset.cur=k}
+  else{if(S.dsLk[host]){delete S.dsLk[host];save()}q('.lkv').innerHTML='<div class="lkno">— — —</div>';q('.lnk').textContent='ไม่ได้ต่อ';q('.lke').textContent='● ไม่ได้ต่อ';bx.classList.remove('on');q('.lkt').textContent=''}};
+ setInterval(()=>{if(!el.isConnected)return;const o=S.dsLk&&S.dsLk[host];if(o&&q('.lkc').classList.contains('on')){const s=Math.round((Date.now()-o.t)/1000);q('.lkt').textContent='ต่อมา '+[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}},1000);
  const tick=async()=>{if(!el.isConnected){clearInterval(DST);DST=0;return}
   try{const [lh,lt]=await Promise.all([get('/mmdvmhost/lh.php'),get('/mmdvmhost/localtx.php').catch(()=>'')]);
    const L=rows(lh).filter(o=>call(o));
@@ -6452,7 +6459,7 @@ function dsDash(host,el){const PX='http://127.0.0.1:7380/__hlhf_go?t='+encodeURI
   if(Date.now()-(tick.ri||0)>30e3){tick.ri=Date.now();try{const d=new DOMParser().parseFromString(await get('/mmdvmhost/repeaterinfo.php'),'text/html'),t=d.body.textContent.replace(/\s+/g,' ');
    const rx=/RX\s*:?\s*([\d.]{6,})/i.exec(t),tx=/TX\s*:?\s*([\d.]{6,})/i.exec(t),ln=/((?:REF|XRF|DCS|XLX)\s*\d{3}\s*[A-Z]?)/i.exec(t),r1=/RPT1\s*:?\s*([A-Z0-9]{3,7}\s*[A-Z])/i.exec(t),r2=/RPT2\s*:?\s*([A-Z0-9]{3,7}\s*[A-Z])/i.exec(t),cpu=/CPU[^0-9]{0,20}(\d{2}(?:\.\d)?)\s*°?\s*C/i.exec(t),mdm=/(MMDVM[_A-Za-z0-9.\-]*?)(?=CPU|\s|$)/.exec(t);
    if(rx){RX=(+rx[1]).toFixed(4);q('.fq').textContent=RX+(tx&&(+tx[1]).toFixed(4)!==RX?' / '+(+tx[1]).toFixed(4):'')+' MHz'}
-   Q('.k1').textContent=ln?ln[1].toUpperCase().replace(/\s+/g,' '):(/not linked|unlinked/i.test(t)?'ไม่ได้ต่อ':'—');if(r1)q('.r1').textContent=r1[1].toUpperCase();if(r2)q('.r2').textContent=r2[1].toUpperCase();if(cpu)Q('.cpu').textContent='CPU '+cpu[1]+'°C';if(mdm)q('.mdm').textContent='Pi-Star · '+mdm[1];
+   Q('.k1').textContent=ln?'● '+ln[1].toUpperCase().replace(/\s+/g,' '):(/not linked|unlinked/i.test(t)?'ไม่ได้ต่อ':'—');Q('.k1').style.color=ln?'#4ade80':'';showLink(ln?ln[1]:'');if(r1)q('.r1').textContent=r1[1].toUpperCase();if(r2)q('.r2').textContent=r2[1].toUpperCase();if(cpu)Q('.cpu').textContent='CPU '+cpu[1]+'°C';if(mdm)q('.mdm').textContent='Pi-Star · '+mdm[1];
    const cells=[...d.querySelectorAll('td,th,div')].filter(x=>x.children.length===0||x.tagName==='TD'),M=['D-Star','DMR','YSF','P25','NXDN','POCSAG'],box=Q('.mds');box.innerHTML='';
    for(const m of M){const c=cells.find(x=>x.textContent.trim().toLowerCase()===m.toLowerCase()),st=c?((c.getAttribute('style')||'')+' '+(c.className||'')+' '+((c.parentElement&&c.parentElement.getAttribute('style'))||'')):'',on=/(0b0|0f0|00ff00|green|active|enabled|#1d|#2e7d32|limegreen)/i.test(st)&&!/(606060|grey|gray|inactive|disabled)/i.test(st);
     if(on)box.append(E('div',{className:'mdb on',innerHTML:esc(m.toUpperCase())+' <i>●</i>'}))}
