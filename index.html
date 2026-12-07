@@ -399,6 +399,8 @@ header{border-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac
 .as .dst button.x{background:#3f0d0d;border:1px solid #b91c1c;color:#fecaca;font-weight:600;padding:5px 14px;border-radius:8px;white-space:nowrap}.as .dst button.x:hover{background:#7f1d1d;color:#fff}
 .hubl{flex:1;min-height:0;overflow:hidden}.hubg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}.hubc{border:1px solid #1e2a3a;border-radius:8px;padding:5px 10px;display:grid;grid-template-columns:70px 1fr;column-gap:8px;font-size:13px;background:#0b1220}.hubc b{font:600 14px ui-monospace,monospace;color:#7dd3fc;grid-row:span 2}.hubc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hubc i{font-style:normal;color:#93a8bf;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .as .oaside{display:flex!important;flex-direction:column;min-height:0}.as .oaside>.oab:last-child{flex:1;min-height:0;overflow:hidden}
+body.nof-nc #nnc,body.nof-asl #nav button[data-t="soon:ASL"],body.nof-ds #nav button[data-t="soon:DSTAR"]{display:none!important}
+.ftp label{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;cursor:pointer}.ftp label input{width:20px;height:20px}.ftp label b{display:block}.ftp label small{color:var(--mu)}
 </style>
 </head>
 <body>
@@ -7152,6 +7154,20 @@ function ft4Apply(){const s=selSat(),m=$('#qsm');if(!s||!m||s.m!=='LIN')return;c
  }
 })();
 
+</script>
+<script>
+/* new-feature picker: after an update, ask once which new functions to show (NC / D-STAR / AllStarLink) */
+(function(){const ASK='1.5',L=[['nc','📡 NC · ควบคุมข่าย','Net Control ทำบัญชีรายชื่อสถานีในข่าย'],['ds','🎙 D-STAR','แดชบอร์ด Pi-Star / เปลี่ยน Reflector'],['asl','⭐ AllStarLink','แดชบอร์ดโหนด ASL · ต่อ/ตัดโหนด']];
+ const ap=()=>{const f=S.feat||{};for(const[k]of L)document.body.classList.toggle('nof-'+k,f[k]===false)};
+ window.featPick=()=>{const f=S.feat||{};infoPop('✨','ฟังก์ชันใหม่ใน HLVhf','เลือกฟังก์ชันที่ต้องการให้แสดงที่แถบซ้าย (เปลี่ยนได้ภายหลังที่ ตั้งค่า)',[],'');
+  const c=document.querySelector('#edpop .edpc'),ol=c.querySelector('.edps');const bx=E('div',{className:'ftp',style:'display:grid;gap:8px'});
+  for(const[k,t,d]of L){const lb=E('label');lb.innerHTML='<input type="checkbox" data-k="'+k+'"'+(f[k]!==false?' checked':'')+'><span><b>'+t+'</b><small>'+d+'</small></span>';bx.append(lb)}
+  ol.replaceWith(bx);const ok=c.querySelector('#edpx');ok.textContent='บันทึก';
+  ok.addEventListener('click',()=>{const n={};bx.querySelectorAll('input').forEach(i=>n[i.dataset.k]=i.checked);S.feat=n;S.featAsk=ASK;save();ap();try{const cur=document.querySelector('#nav button.on,#nav button[aria-current]');if(cur&&getComputedStyle(cur).display==='none')tab('p0')}catch(_){}},true);
+  document.getElementById('edpop').addEventListener('click',e=>{if(e.target.id==='edpop'){S.featAsk=ASK;save()}})};
+ ap();setTimeout(ap,500);
+ setTimeout(()=>{const sf=document.getElementById('sf'),pn=sf&&sf.closest('.pn');if(pn&&!document.getElementById('ftset')){const d=E('div',{className:'pn',id:'ftset'});d.innerHTML='<h2>ฟังก์ชันที่แสดง</h2><div class="mu" style="margin-bottom:8px">เลือกว่าจะให้ NC / D-STAR / AllStarLink แสดงที่แถบซ้ายหรือไม่</div>';const b=E('button',{textContent:'เลือกฟังก์ชัน…'});b.onclick=featPick;d.append(b);pn.after(d)}},300);
+ if(S.featAsk!==ASK)setTimeout(featPick,900)})();
 </script>
 </body>
 </html>

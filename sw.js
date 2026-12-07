@@ -1,5 +1,5 @@
-/* HLVhf = HAM LOG VHF service worker — build 1.5 · 2026-12-07 7044f3a8 */
-const CACHE='hlv-7044f3a8';
+/* HLVhf = HAM LOG VHF service worker — build 1.5 · 2026-12-07 989da4d9 */
+const CACHE='hlv-989da4d9';
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('hlv-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
