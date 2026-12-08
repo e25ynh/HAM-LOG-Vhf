@@ -6358,8 +6358,10 @@ const hubOpen=async n=>{if(A.hub&&A.hub.n===n)return;try{A.hub&&A.hub.ws&&A.hub.
 const talker=()=>{const s=A.s;if(!s)return null;const C=s.CONNS||{};
  if(s.CONNKEYED==='1'||s.CONNKEYED===1){let k=String(s.CONNKEYEDNODE||''),d=(C[k]&&C[k].DESC)||'',via='';
   const hs=A.hs;if(hs&&A.hub&&k===String(A.hub.n)&&hs.CONNKEYEDNODE&&String(hs.CONNKEYEDNODE)!==String(s.ME)){via=k;k=String(hs.CONNKEYEDNODE);d=((hs.CONNS||{})[k]||{}).DESC||''}
-  return{n:k,d,via}}return null};
-const track=()=>{const t=talker(),key=t?t.n:'';if(key&&key!==A.cur){A.cur=key;A.t0=Date.now();A.ev.unshift({t:new Date().toTimeString().slice(0,8),n:t.n,d:t.d});A.ev=A.ev.slice(0,6)}if(!key&&A.cur){A.last={n:A.cur,d:(A.ev[0]||{}).d||'',at:Date.now()};A.cur=''}
+  return{n:k,d,via}}
+ if(s.RXKEYED==='1'||s.RXKEYED===1)return{n:String(s.ME),d:(((S.my&&S.my.call)||'')+' · วิทยุของเรา').trim(),via:'',me:1};return null};
+const backfill=(st,mine)=>{if(!st||!st.CONNS)return;const now=Date.now();for(const[k,c]of Object.entries(st.CONNS)){const ssk=+c.SSK;if(!(ssk>=0)||ssk>3600||String(k)===String(A.node))continue;const at=now-ssk*1000;const i=A.ev.findIndex(x=>x.n===k);if(i>=0){if(A.ev[i].at>=at)continue;A.ev.splice(i,1)}A.ev.push({t:new Date(at).toTimeString().slice(0,8),n:k,d:c.DESC||'',at})}A.ev.sort((a,b)=>(b.at||0)-(a.at||0));A.ev=A.ev.slice(0,6)};
+const track=()=>{backfill(A.s);backfill(A.hs);const t=talker(),key=t?t.n:'';if(key&&key!==A.cur){A.cur=key;A.t0=Date.now();A.ev=A.ev.filter(x=>x.n!==t.n);A.ev.unshift({t:new Date().toTimeString().slice(0,8),n:t.n,d:t.d,at:Date.now()});A.ev=A.ev.slice(0,6)}if(!key&&A.cur){A.last={n:A.cur,d:(A.ev[0]||{}).d||'',at:Date.now()};A.cur=''}
  const s=A.s;if(s){const C=s.CONNS||{},ks=Object.keys(C);const hub=ks.find(k=>/^\d{4,7}$/.test(k)&&Object.keys(C).length);if(hub&&+(C[hub].CTIME||0)>=0)hubOpen(ks.sort((a,b)=>(+(C[b].CTIME||0))-(+(C[a].CTIME||0)))[0])}};
 /* ---------- render ---------- */
 const sec=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
