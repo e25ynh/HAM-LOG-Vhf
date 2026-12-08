@@ -921,7 +921,7 @@ const R={};for(const k in M)R[M[k]]=k;
 let S={tone:700,auto:true,ch:'mix',dev:'',my:{},ps:[],cur:'',mode:'cq',gr:'',rs:'599',tt:'CQ CQ DE HS0ABC K'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('hlvc')||'{}'))}catch(e){}
 if(S.my&&S.my.wx==='RAIN')S.my.wx='RAINY';
-const VER='2.1 · 2026-12-08';
+const VER='2.2 · 2026-12-08';
 const save=()=>{try{localStorage.setItem('hlvc',JSON.stringify(S))}catch(e){}};
 // ---- editions (รุ่น): Standard=VOICE · Plus=+CW · Pro=+DIGITAL · Ultimate=+SATELLITE ; unlocked by a signed key bound to the callsign ----
 const ED_PUB={"kty":"EC","x":"hkg1ObxqZdpiZk-OK94gIz_Dpkas1auP51b0hriWZDI","y":"uPCAm2i8pWxZ1l1G1659VyDVwU3OmZixiiDqeWo5VqU","crv":"P-256"};
@@ -6306,6 +6306,82 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
     if(f==='del'){if(!confirm('ลบ '+x.c+' ออกจากข่าย? (ลบออกจาก QSO LOG ด้วย)'))return;n.list.splice(+tr.dataset.i,1);const li=LOG.findIndex(l=>l.net===n.id&&l.nk===x.t);if(li>=0){LOG.splice(li,1);saveLog()}}
     else x[f]=!x[f];svl();draw()})});
   if(n)clearTimeout(bind.t),bind.t=setTimeout(()=>{if(N.cur&&!P0.hidden&&document.activeElement&&document.activeElement.id!=='ncc'&&!/INPUT|SELECT/.test(document.activeElement.tagName))draw()},60000)}
+})();
+</script>
+<script>
+/* NC page: network monitor panel (D-STAR left / AllStarLink right) — added below "เปิดข่ายใหม่", never replaces it */
+(function(){
+const B='http://127.0.0.1:7380',esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=`.nmw{margin-bottom:14px}.nmw .nmh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.nmw .nmh h2{margin:0}.nmw .nmh .mu{font-size:13px}
+.nmsw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;margin-left:auto}.nmsw input{width:18px;height:18px}
+.nmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:12px}
+.nmc{background:#050b14;border:1px solid #1e2a3a;border-radius:12px;padding:12px 14px;color:#dbe7f5;min-width:0}
+.nmt{display:flex;justify-content:space-between;align-items:center;gap:8px}.nmt b{font-size:15px}
+.nmp{font-size:12px;border:1px solid #475569;color:#94a3b8;border-radius:999px;padding:1px 10px;white-space:nowrap}.nmp.on{border-color:#22c55e;color:#4ade80}
+.nmo{display:flex;align-items:center;gap:14px;margin:10px 0;padding:10px 12px;border-radius:10px;background:#0b1424;border:1px solid #1e3a5f}.nmo.tx{background:#0b1f14;border-color:#166534}
+.nmo .cs{font:800 28px/1.05 ui-monospace,Menlo,Consolas,monospace;color:#fbbf24;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nmo .cs.q{color:#94a3b8;font-size:22px}
+.nmo .sb{font-size:13px;color:#93a8bf}.nmo .rt{text-align:right;flex:none}
+.nmr{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,120px) 78px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #1e2a3a;font-size:13px}
+.nmr .m{font-family:ui-monospace,Menlo,Consolas,monospace}.nmr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nma{font-size:12px;min-height:30px;padding:0 8px;border-radius:8px;border:1px solid #2563eb;background:transparent;color:#93c5fd;cursor:pointer}.nma.in{border-color:#22c55e;color:#4ade80;cursor:default}
+.nme{color:#f87171;font-size:13px;margin-top:8px}`;
+document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+const call=d=>((d||'').trim().split(/[\s,]+/)[0]||'').toUpperCase().replace(/[^A-Z0-9\/-]/g,'');
+const base=c=>c.split(/[\/-]/).sort((a,b)=>b.length-a.length)[0]||c;
+const qz=c=>{try{const z=typeof QZ!=='undefined'?QZ[base(c)]:null;if(z&&!z.nf)return[z.n,z.q||z.co].filter(Boolean).join(' · ')}catch(_){}return''};
+const on=()=>S.nmOn!==false;
+const inNet=c=>{try{const t=document.querySelector('#ncbody .nct');return !!t&&[...t.querySelectorAll('tr.ncrow')].some(r=>r.textContent.toUpperCase().includes(base(c)))}catch(_){return false}};
+const addNet=c=>{const i=document.getElementById('ncc'),g=document.getElementById('ncgo');if(!i||!g){nmMsg('เปิดข่ายก่อน แล้วค่อยกด + ข่าย');return}i.value=base(c);i.dispatchEvent(new Event('input',{bubbles:true}));g.click()};
+let W=null,msgT=0;const nmMsg=t=>{const m=W&&W.querySelector('.nmm');if(m){m.textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>m.textContent='',4000)}};
+const row=(t,c,lab,q)=>'<div class="nmr"><span class="m">'+esc(t)+'</span><span><b class="m" style="color:'+lab+'">'+esc(c.split(' ')[0])+'</b> '+esc(c.split(' ').slice(1).join(' '))+'</span><span>'+esc(q)+'</span>'+(c?(inNet(call(c.split(' ').pop()||c))?'<button class="nma in" disabled>✓ ในข่าย</button>':'<button class="nma" data-c="'+esc(call(c.split(' ').pop()||c))+'">+ ข่าย</button>'):'<span></span>')+'</div>';
+/* ---------- D-STAR (Pi-Star) ---------- */
+const D={lh:[],link:'',tx:null,err:'',t:0};
+const pget=async p=>{const h=S.ip&&S.ip.DSTAR;if(!h)throw 'ยังไม่ได้ตั้ง IP ของ Pi-Star (ตั้งที่หน้า D-STAR)';const r=await fetch(B+p,{cache:'no-store',headers:Object.assign({'X-HLHf-T':h},S.psAuth?{Authorization:'Basic '+S.psAuth}:{})});if(!r.ok)throw 'Pi-Star ตอบ HTTP '+r.status;return r.text()};
+const dPoll=async()=>{try{const html=await pget('/mmdvmhost/lh.php');const d=new DOMParser().parseFromString(html,'text/html'),out=[];let tx=null;
+  for(const t of d.querySelectorAll('table')){const hd=[...t.querySelectorAll('th')].map(x=>x.textContent.trim().toLowerCase());const ix=k=>hd.findIndex(h=>k.test(h));const iT=ix(/time/),iC=ix(/callsign/),iD=ix(/dur/),iM=ix(/mode/);if(iC<0)continue;
+   for(const tr of t.querySelectorAll('tr')){const td=[...tr.querySelectorAll('td')].map(x=>x.textContent.trim());if(td.length<=iC)continue;if(iM>=0&&td[iM]&&!/d-?star/i.test(td[iM]))continue;
+    const c=call(td[iC]);if(!c)continue;const tm=((td[iT]||'').match(/\d{1,2}:\d{2}:\d{2}/)||[''])[0];const o={t:tm,c,raw:td[iC].replace(/\s+/g,' ')};if(!tx&&iD>=0&&/^TX/i.test(td[iD]||''))tx=o;out.push(o)}break}
+  {const seen=new Set();D.lh=out.filter(o=>{const k=base(o.c);if(seen.has(k))return false;seen.add(k);return true}).slice(0,6)}D.tx=tx;D.err='';
+  if(Date.now()-D.t>10e3){D.t=Date.now();try{const ri=await pget('/mmdvmhost/repeaterinfo.php');const m=/(REF|XRF|DCS|XLX)\s*(\d{3})\s*([A-Z])?/i.exec(new DOMParser().parseFromString(ri,'text/html').body.textContent);D.link=m?(m[1]+m[2]+' '+(m[3]||'')).toUpperCase().trim():''}catch(_){}}
+ }catch(e){D.err=String(e&&e.message||e).replace(/Failed to fetch/,'ต่อตัวเชื่อม HLHf ไม่ได้ · เปิดตัวเชื่อมก่อน')}};
+/* ---------- AllStarLink (Allmon3) ---------- */
+const A={ws:null,node:'',s:null,err:'',ev:[],hub:null,hs:null,last:null};
+const aApi=async(h,p)=>{const r=await fetch(B+'/allmon3/master/'+p,{cache:'no-store',headers:{'X-HLHf-T':h}});if(!r.ok)throw 'Allmon3 ตอบ HTTP '+r.status;return r.json()};
+const aWs=async(h,node)=>{const cfg=await aApi(h,'node/'+node+'/config');const port=cfg.SUCCESS&&cfg.SUCCESS.statport;if(!port)throw 'ไม่พบ statport';return new WebSocket('ws://127.0.0.1:7380/__hlhf_ws?t='+encodeURIComponent(h)+'&p='+encodeURIComponent('/allmon3/ws/'+port))};
+const aOpen=async()=>{if(A.ws||A.busy)return;const h=S.ip&&S.ip.ASL;if(!h){A.err='ยังไม่ได้ตั้ง IP ของโหนด (ตั้งที่หน้า AllStarLink)';return}A.busy=1;
+ try{const L=await aApi(h,'node/listall');A.node=String((L.SUCCESS||[])[0]||'');if(!A.node)throw 'ไม่พบโหนด';const ws=await aWs(h,A.node);A.ws=ws;A.err='';
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}const s=m[A.node]||m[Object.keys(m)[0]];if(s&&s.ME!==undefined){A.s=s;track()}};
+  ws.onclose=()=>{A.ws=null};ws.onerror=()=>{A.err='ต่อ Allmon3 ผ่านตัวเชื่อมไม่ได้'}}
+ catch(e){A.err=String(e&&e.message||e).replace(/Failed to fetch/,'ต่อตัวเชื่อม HLHf ไม่ได้ · เปิดตัวเชื่อมก่อน')}A.busy=0};
+const hubOpen=async n=>{if(A.hub&&A.hub.n===n)return;try{A.hub&&A.hub.ws&&A.hub.ws.close()}catch(_){}A.hub={n};A.hs=null;const h=n+'.nodes.allstarlink.org';
+ try{const ws=await aWs(h,n);A.hub.ws=ws;ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}const s=m[n]||m[Object.keys(m)[0]];if(s&&s.ME!==undefined){A.hs=s;track()}};ws.onclose=()=>{if(A.hub&&A.hub.ws===ws)A.hub=null}}catch(_){}};
+const talker=()=>{const s=A.s;if(!s)return null;const C=s.CONNS||{};
+ if(s.CONNKEYED==='1'||s.CONNKEYED===1){let k=String(s.CONNKEYEDNODE||''),d=(C[k]&&C[k].DESC)||'',via='';
+  const hs=A.hs;if(hs&&A.hub&&k===String(A.hub.n)&&hs.CONNKEYEDNODE&&String(hs.CONNKEYEDNODE)!==String(s.ME)){via=k;k=String(hs.CONNKEYEDNODE);d=((hs.CONNS||{})[k]||{}).DESC||''}
+  return{n:k,d,via}}return null};
+const track=()=>{const t=talker(),key=t?t.n:'';if(key&&key!==A.cur){A.cur=key;A.t0=Date.now();A.ev.unshift({t:new Date().toTimeString().slice(0,8),n:t.n,d:t.d});A.ev=A.ev.slice(0,6)}if(!key&&A.cur){A.last={n:A.cur,d:(A.ev[0]||{}).d||'',at:Date.now()};A.cur=''}
+ const s=A.s;if(s){const C=s.CONNS||{},ks=Object.keys(C);const hub=ks.find(k=>/^\d{4,7}$/.test(k)&&Object.keys(C).length);if(hub&&+(C[hub].CTIME||0)>=0)hubOpen(ks.sort((a,b)=>(+(C[b].CTIME||0))-(+(C[a].CTIME||0)))[0])}};
+/* ---------- render ---------- */
+const sec=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const render=()=>{if(!W||!W.isConnected)return;const g=W.querySelector('.nmg');W.querySelector('.nmsw input').checked=on();if(!on()){g.hidden=true;return}g.hidden=false;
+ const tx=D.tx,lk=D.link;
+ const dh='<div class="nmt"><b style="color:#60a5fa">D-STAR'+(S.ip&&S.ip.DSTAR?' · '+esc(S.ip.DSTAR):'')+'</b><span class="nmp'+(lk?' on':'')+'">● '+(lk?esc(lk):'ไม่ได้ต่อ')+'</span></div>'+
+  '<div class="nmo'+(tx?' tx':'')+'"><span style="font-size:22px">🎙</span><div style="flex:1;min-width:0">'+(tx?'<div class="cs">'+esc(tx.c.split("/")[0])+(tx.c.includes("/")?'<span style="font-size:16px;color:#94a3b8">/'+esc(tx.c.split("/").slice(1).join("/"))+'</span>':'')+'</div><div class="sb">'+esc(qz(tx.c)||'')+'</div>':'<div class="cs q">เงียบ</div><div class="sb">'+(D.lh[0]?'ล่าสุด '+esc(D.lh[0].c)+' · '+esc(D.lh[0].t):'')+'</div>')+'</div>'+(tx?'<div class="rt"><div class="sb">กำลังพูด</div>'+(inNet(tx.c)?'<button class="nma in" disabled>✓ ในข่าย</button>':'<button class="nma" data-c="'+esc(base(tx.c))+'">+ เพิ่มในข่าย</button>')+'</div>':'')+'</div>'+
+  (D.err?'<div class="nme">'+esc(D.err)+'</div>':D.lh.map(x=>row(x.t,x.c+' '+(qz(x.c)?'· '+qz(x.c).split(' · ')[0]:''),'#60a5fa',(qz(x.c).split(' · ')[1]||''))).join('')||'<div class="sb" style="padding:8px 0">ยังไม่มีรายการ</div>');
+ const s=A.s,t=talker(),C=s&&s.CONNS||{},nc=Object.keys(C).length,hubN=A.hub&&A.hub.n;
+ const ah='<div class="nmt"><b style="color:#fbbf24">AllStarLink'+(A.node?' · โหนด '+esc(A.node):'')+'</b><span class="nmp'+(nc?' on':'')+'">● '+(nc?(hubN?'ต่อ '+esc(hubN)+' · ':'')+nc+' โหนด':'ไม่ได้ต่อ')+'</span></div>'+
+  '<div class="nmo'+(t?' tx':'')+'"><span style="font-size:22px">📡</span><div style="flex:1;min-width:0">'+(t?'<div class="cs">'+esc(t.n)+'</div><div class="sb">'+esc(t.d)+'</div>':'<div class="cs q">เงียบ</div><div class="sb">'+(A.last?'ล่าสุด '+esc(A.last.n)+' · '+esc(A.last.d)+' · '+sec(Date.now()-A.last.at)+' ที่แล้ว':'')+'</div>')+'</div>'+
+  (t?'<div class="rt"><div class="sb">'+(t.via?'ผ่านฮับ '+esc(t.via):'กำลังพูด')+'</div><b style="font:700 20px ui-monospace,monospace;color:#4ade80">'+sec(Date.now()-(A.t0||Date.now()))+'</b>'+(call(t.d)?'<div>'+(inNet(call(t.d))?'<button class="nma in" disabled>✓ ในข่าย</button>':'<button class="nma" data-c="'+esc(call(t.d))+'">+ เพิ่มในข่าย</button>')+'</div>':'')+'</div>':'')+'</div>'+
+  (A.err?'<div class="nme">'+esc(A.err)+'</div>':A.ev.map(x=>row(x.t,x.n+' · '+(x.d||''),'#fbbf24','')).join('')||'<div class="sb" style="padding:8px 0">รอคนพูด …</div>');
+ W.querySelector('.nmd').innerHTML=dh;W.querySelector('.nmA').innerHTML=ah};
+const mount=()=>{const body=document.getElementById('ncbody');if(!body)return;if(!W){W=document.createElement('div');W.className='pn nmw';
+  W.innerHTML='<div class="nmh"><h2>เชื่อมโยงโครงข่าย</h2><span class="mu">monitor สมาชิกที่เข้าร่วมผ่าน D-STAR / AllStarLink</span><span class="nmm mu" style="color:#fbbf24"></span><label class="nmsw"><input type="checkbox"> แสดงแผง</label></div><div class="nmg"><div class="nmc nmd"></div><div class="nmc nmA"></div></div>';
+  W.querySelector('.nmsw input').onchange=e=>{S.nmOn=e.target.checked;save();render();tick()};
+  W.addEventListener('click',e=>{const b=e.target.closest('.nma[data-c]');if(b)addNet(b.dataset.c)})}
+ if(W.parentNode!==body||W.previousElementSibling!==body.querySelector('.pn:not(.nmw)')){const f=body.querySelector('.pn:not(.nmw)');if(f)f.after(W);else body.prepend(W)}render()};
+new MutationObserver(()=>{if(W&&!W.isConnected||!W)mount();else{const b=document.getElementById('ncbody'),f=b&&b.querySelector('.pn:not(.nmw)');if(f&&f.nextElementSibling!==W)f.after(W)}}).observe(document.body,{childList:true,subtree:true});
+let busy=0;const tick=async()=>{const pg=document.getElementById('pnc');if(!pg||pg.hidden||!on()||busy)return;busy=1;try{await dPoll();await aOpen()}finally{busy=0}render()};
+setInterval(tick,2000);setInterval(()=>{const pg=document.getElementById('pnc');if(pg&&!pg.hidden)render()},1000);setTimeout(mount,500);
 })();
 </script>
 <script>
