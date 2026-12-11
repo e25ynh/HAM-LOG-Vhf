@@ -921,7 +921,7 @@ const R={};for(const k in M)R[M[k]]=k;
 let S={tone:700,auto:true,ch:'mix',dev:'',my:{},ps:[],cur:'',mode:'cq',gr:'',rs:'599',tt:'CQ CQ DE HS0ABC K'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('hlvc')||'{}'))}catch(e){}
 if(S.my&&S.my.wx==='RAIN')S.my.wx='RAINY';
-const VER='2.3 · 2026-12-10';
+const VER='2.4 · 2026-12-11';
 const save=()=>{try{localStorage.setItem('hlvc',JSON.stringify(S))}catch(e){}};
 // ---- editions (รุ่น): Standard=VOICE · Plus=+CW · Pro=+DIGITAL · Ultimate=+SATELLITE ; unlocked by a signed key bound to the callsign ----
 const ED_PUB={"kty":"EC","x":"hkg1ObxqZdpiZk-OK94gIz_Dpkas1auP51b0hriWZDI","y":"uPCAm2i8pWxZ1l1G1659VyDVwU3OmZixiiDqeWo5VqU","crv":"P-256"};
@@ -6012,12 +6012,12 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
 .nclb small{display:block;font-size:11px;color:var(--mu)}.nclb .w{flex-basis:100%}
 </style>
 <script id="ncjs">(()=>{ // ---- HLVhf 1.3: QL (QSO LOG) + NC (Net Control) ----
- const K='hlvNet',RD0=[['M','/M'],['DX','DX'],['QRP','QRP'],['QRO','QRO'],['GEN','Overall']];
+ const K='hlvNet',RD0=[['M','/M'],['QRP','QRP'],['QRO','QRO'],['GEN','Overall']];
  let N={st:{},rigs:[],act:null,cur:null,hist:[],ord:RD0.map(r=>r[0]),lb:Object.fromEntries(RD0),yl:[],last:{}};
  try{Object.assign(N,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
  const OLDL={'/M เคลื่อนที่':1,'ทางไกล':1,'ทั่วไป':1};
- for(const[k,v]of RD0){if(!N.lb[k]||OLDL[N.lb[k]])N.lb[k]=v;if(!N.ord.includes(k))N.ord.push(k)}
- const TY=[['B','Fixed'],['M','Mobile /M'],['H','HT (QRP)'],['P','Portable /P']],TYL=Object.fromEntries(TY),
+ for(const[k,v]of RD0){if(!N.lb[k]||OLDL[N.lb[k]])N.lb[k]=v;if(!N.ord.includes(k))N.ord.push(k)}N.ord=N.ord.filter(k=>k!=='DX');N.lb.DX=N.lb.DX||'DX';
+ const TY=[['B','Fixed'],['M','Mobile /M'],['H','HT (QRP)'],['P','Portable /P'],['D','DX']],TYL=Object.fromEntries(TY),
   RG={B:['Icom IC-9700','Icom IC-7300','Icom IC-7100','Icom IC-2730','Icom IC-5100','Yaesu FT-2980','Yaesu FT-1900','Yaesu FTM-6000','Yaesu FTM-300','Yaesu FTM-400','Yaesu FT-991A','Kenwood TM-V71','Kenwood TM-D710','Alinco DR-135','Spender'],
    H:['Icom IC-V80','Icom ID-52','Icom ID-50','Icom IC-705','Yaesu FT-5D','Yaesu FT-65','Yaesu FT-70D','Yaesu FT-4X','Kenwood TH-D74','Kenwood TH-D75','Alinco DJ-500','Baofeng UV-5R','Motorola GP-338','Hytera','Spender (มือถือ)']};
  RG.M=RG.B;RG.P=[...RG.H,...RG.B];const RIG0=[...new Set([...RG.B,...RG.H])];
@@ -6077,6 +6077,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   else why='ยังไม่ได้เข้าระบบ QRZ · ใส่ชื่อผู้ใช้/รหัสผ่าน QRZ ที่ ตั้งค่า เพื่อดึง Name / Country / QTH / Grid';
   x.p=provOf({c:c.replace(/\/.*$/,''),q:x.q||''});
   if(x.r===base())x.r=autoRd(c,x.p);
+  if(!x.ty&&N.cur&&N.cur.prov&&x.p&&x.p!=='ไม่ทราบ'&&x.p!==N.cur.prov)x.ty='D';
   svl();draw();msg(why)}
  function actDlg(){const n=N.cur,box=E('div',{className:'ncdlg'});
   box.innerHTML='<div class="pn"><h2>ช่วงที่ใช้ในข่ายนี้ (Active)</h2>'+ord().map(k=>'<label class="ncakl"><input type="checkbox" value="'+k+'"'+(isOn(k)?' checked':'')+'>'+esc(N.lb[k])+'</label>').join('')+'<div class="mu">สถานีในช่วงที่ปิด จะย้ายไปช่วง Overall</div><div class="ncbtn"><button data-x="g">Overall อย่างเดียว</button><button data-x="c">ยกเลิก</button><button data-x="ok" class="pri">ตกลง</button></div></div>';
@@ -6163,7 +6164,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   for(const x of n.list){const b=x.c.replace(/\/.*$/,'');if(x.yl&&!N.yl.includes(b))N.yl.push(b)}
   sv();VIEW=n.id;draw()}
  const mhz=f=>{f=String(f||'').trim();const m=/^(\d+)\.(\d+)(?:\.(\d+))?$/.exec(f);if(!m)return f;const v=parseFloat(m[1]+'.'+m[2]+(m[3]||''));return v?String(+v.toFixed(6)):f};
- const ENR={M:'/M',DX:'DX',QRP:'QRP',QRO:'QRO',GEN:'Overall'},ENT={B:'Fixed',M:'Mobile /M',H:'HT QRP',P:'Portable /P'},
+ const ENR={M:'/M',DX:'DX',QRP:'QRP',QRO:'QRO',GEN:'Overall'},ENT={B:'Fixed',M:'Mobile /M',H:'HT QRP',P:'Portable /P',D:'DX'},
   asc=t=>String(t||'').replace(/[^\x20-\x7e]+/g,' ').replace(/\s+/g,' ').trim(),
   cmEn=(n,x)=>['NET'+(asc(n.name)?' '+asc(n.name):'')+' #'+seq(n,x),ENR[x.r]||asc(N.lb[x.r])||'Round',x.yl?'YL':'',ENT[x.ty]||'',asc(x.rig),x.tr?'TRAFFIC':'',asc(x.cm)].filter(Boolean).join(' / ');
  window.asciiCm=r=>r.cme||asc(r.cm);
@@ -6246,7 +6247,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   '</tbody></table></div>'+
   '<div class="ncsum"><span>'+s.tot+' สถานี · '+s.np+' จังหวัด · ข่าวสาร '+s.tr+' · YL '+s.yl+'</span><span class="ncsr"><button id="ncupd" class="sm">อัปเดตชื่อ / QTH / Grid จาก QRZ</button><button id="ncx" class="ncred2">ปิดข่าย</button></span></div></div>';
   bind()}
- const TYK=['B','M','H','P',''],TYS={B:'Fixed',M:'Mobile',H:'HT',P:'Portable','':'ไม่ระบุ'},
+ const TYK=['B','M','H','P','D',''],TYS={B:'Fixed',M:'Mobile',H:'HT',P:'Portable',D:'DX','':'ไม่ระบุ'},
   brand=r=>{r=String(r||'').trim();if(!r)return'ไม่ระบุ';const b=r.split(/\s+/)[0].toUpperCase();return/^(IC|ID)-/.test(b)?'ICOM':/^(FT|FTM)-/.test(b)?'YAESU':/^(TM|TH)-/.test(b)?'KENWOOD':/^UV-/.test(b)?'BAOFENG':b},
   mtx=n=>{const A=n.act?ord().filter(k=>n.act.includes(k)):ord(),M={},T={},B={};for(const x of n.list){const t=TYK.includes(x.ty||'')?(x.ty||''):'';M[x.r+'|'+t]=(M[x.r+'|'+t]||0)+1;T[t]=(T[t]||0)+1;const b=brand(x.rig);B[b]=(B[b]||0)+1}
    return{A,M,T,cols:TYK.filter(t=>T[t]),B:Object.entries(B).sort((a,b)=>b[1]-a[1])}};
