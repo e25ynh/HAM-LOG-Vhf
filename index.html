@@ -921,7 +921,7 @@ const R={};for(const k in M)R[M[k]]=k;
 let S={tone:700,auto:true,ch:'mix',dev:'',my:{},ps:[],cur:'',mode:'cq',gr:'',rs:'599',tt:'CQ CQ DE HS0ABC K'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('hlvc')||'{}'))}catch(e){}
 if(S.my&&S.my.wx==='RAIN')S.my.wx='RAINY';
-const VER='2.4 · 2026-12-11';
+const VER='2.5 · 2026-12-12';
 const save=()=>{try{localStorage.setItem('hlvc',JSON.stringify(S))}catch(e){}};
 // ---- editions (รุ่น): Standard=VOICE · Plus=+CW · Pro=+DIGITAL · Ultimate=+SATELLITE ; unlocked by a signed key bound to the callsign ----
 const ED_PUB={"kty":"EC","x":"hkg1ObxqZdpiZk-OK94gIz_Dpkas1auP51b0hriWZDI","y":"uPCAm2i8pWxZ1l1G1659VyDVwU3OmZixiiDqeWo5VqU","crv":"P-256"};
@@ -5937,7 +5937,7 @@ nav button[data-t=pnc]{--nc:#f59e0b}
 .ncsm{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
 .ncbig>div,.ncsm>div{background:var(--rs);border:1px solid var(--ln);border-radius:10px;padding:8px;text-align:center;display:grid}
 .ncbig span,.ncsm span{font-size:12px;color:var(--mu)}.ncbig b{font-size:24px;font-weight:500}.ncsm b{font-size:18px;font-weight:500}
-.ncsm .yl{border-color:#9d2a6c}.ncsm .yl b{color:#d9478f}
+.ncsm .yl{border-color:#9d2a6c}.ncsm .yl b{color:#d9478f}.ncsm .dx{border-color:#6d4bc4}.ncsm .dx b{color:#a78bfa}
 .ncbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ncline{background:#06c755!important;color:#04342c!important;border-color:#06c755!important}
 .nchl{display:grid;gap:4px}
@@ -6016,7 +6016,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
  let N={st:{},rigs:[],act:null,cur:null,hist:[],ord:RD0.map(r=>r[0]),lb:Object.fromEntries(RD0),yl:[],last:{}};
  try{Object.assign(N,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
  const OLDL={'/M เคลื่อนที่':1,'ทางไกล':1,'ทั่วไป':1};
- for(const[k,v]of RD0){if(!N.lb[k]||OLDL[N.lb[k]])N.lb[k]=v;if(!N.ord.includes(k))N.ord.push(k)}N.ord=N.ord.filter(k=>k!=='DX');N.lb.DX=N.lb.DX||'DX';
+ for(const[k,v]of RD0){if(!N.lb[k]||OLDL[N.lb[k]])N.lb[k]=v;if(!N.ord.includes(k))N.ord.push(k)}N.ord=N.ord.filter(k=>k!=='DX');N.lb.DX=N.lb.DX||'DX';N.lb.__DX='DX';
  const TY=[['B','Fixed'],['M','Mobile /M'],['H','HT (QRP)'],['P','Portable /P'],['D','DX']],TYL=Object.fromEntries(TY),
   RG={B:['Icom IC-9700','Icom IC-7300','Icom IC-7100','Icom IC-2730','Icom IC-5100','Yaesu FT-2980','Yaesu FT-1900','Yaesu FTM-6000','Yaesu FTM-300','Yaesu FTM-400','Yaesu FT-991A','Kenwood TM-V71','Kenwood TM-D710','Alinco DR-135','Spender'],
    H:['Icom IC-V80','Icom ID-52','Icom ID-50','Icom IC-705','Yaesu FT-5D','Yaesu FT-65','Yaesu FT-70D','Yaesu FT-4X','Kenwood TH-D74','Kenwood TH-D75','Alinco DJ-500','Baofeng UV-5R','Motorola GP-338','Hytera','Spender (มือถือ)']};
@@ -6121,10 +6121,10 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
    QRO:[['HS2QAA','Sompong Rakdee','ชลบุรี','Mueang Chon Buri','B','Icom IC-9700','50W สายอากาศ X-50'],['E20QBB','Charoen Sangsri','ชลบุรี','Bang Saen','B','Yaesu FT-2980','80W'],['E21QCC','Manop Thongkham','ระยอง','Mueang Rayong','B','Kenwood TM-V71','50W'],['E23QDD','Surasak Chaiyaphum','ชลบุรี','Sattahip','B','Icom IC-7300',''],['E24QEE','Wanchai Prasert','ชลบุรี','Phan Thong','B','Yaesu FTM-6000','สถานีชมรม'],['E26QFF','Rattana Somboon','ชลบุรี','Bo Thong','B','Icom IC-2730',''],['E28QGG','Kriangsak Muenwong','ระยอง','Ban Khai','B','Alinco DR-135','']],
    GEN:[['E20GAA','Panya Srisawat','ชลบุรี','Si Racha','B','Icom IC-9700','สมาชิกใหม่'],['E21GBB','Duangjai Khamphan','ชลบุรี','Bang Lamung','H','Yaesu FT-65',''],['E22GCC','Somkiat Nakhon','ระยอง','Ban Chang','B','Yaesu FT-2980',''],['E23GDD','Chalerm Phonsri','ชลบุรี','Sattahip','M','Kenwood TM-V71',''],['E24GEE','Tossapol Inkaew','ชลบุรี','Mueang Chon Buri','B','Icom IC-5100',''],['E25GFF','Arunee Thepsiri','ชลบุรี','Phanat Nikhom','H','Icom ID-52',''],['E26GGG','Jakkrit Saelim','ระยอง','Klaeng','B','Yaesu FTM-400','ขอฝากข่าว'],['E27GHH','Sakda Phothong','ชลบุรี','Ban Bueng','B','Yaesu FT-991A',''],['E28GII','Pichit Rungrot','ชลบุรี','Ko Si Chang','P','Yaesu FT-5D','บนเกาะ'],['E29GJJ','Wirat Bunyaphan','ชลบุรี','Nong Yai','B','Icom IC-2730','']]};
   const YL={E22PCC:1,E26PFF:1,E21GBB:1,E25GFF:1,HS1GAA:0},TR={HS2QAA:1,E26GGG:1,E24DLM:1};
-  const st=Date.now()-50*6e4,n={id:Date.now(),demo:1,name:'DEMO NET ชลบุรี',f:'145.375',ncs:((S.my&&S.my.call)||'E25YNH').toUpperCase(),prov:'ชลบุรี',m:'FM',start:new Date(st).toISOString(),end:'',act:['M','DX','QRP','QRO','GEN'],list:[]};
+  const st=Date.now()-50*6e4,n={id:Date.now(),demo:1,name:'DEMO NET ชลบุรี',f:'145.375',ncs:((S.my&&S.my.call)||'E25YNH').toUpperCase(),prov:'ชลบุรี',m:'FM',start:new Date(st).toISOString(),end:'',act:['M','QRP','QRO','GEN'],list:[]};
   let t=st+60e3;const rs=['59','59','59','57','55','59','58'];let i=0;
   for(const k of['M','DX','QRP','QRO','GEN'])for(const[c,nm,p,q,ty,rig,cm]of D[k]){t+=55e3+((i*37)%50)*1e3;
-   n.list.push({c:k==='M'?c+'/M':ty==='P'?c+'/P':c,t:new Date(t).toISOString(),n:nm,p,q,co:'Thailand',g:'',rs:rs[i%rs.length],ty,rig,cm,yl:!!YL[c],tr:!!TR[c],sp:false,r:k});i++}
+   n.list.push({c:k==='M'?c+'/M':ty==='P'?c+'/P':c,t:new Date(t).toISOString(),n:nm,p,q,co:'Thailand',g:'',rs:rs[i%rs.length],ty:k==='DX'?'D':ty,rig,cm,yl:!!YL[c],tr:!!TR[c],sp:false,r:k==='DX'?'GEN':k});i++}
   const TV={M:['M','M','M','M','P','M'],DX:['B','B','M','P','H','B','M','P'],QRP:['H','H','H','P','H','H','H','P','H'],QRO:['B','B','B','M','B','P','B'],GEN:['B','H','M','P','B','H','M','B','P','']};
   const RV={M:'Yaesu FT-2980',P:'Yaesu FT-65',H:'Icom ID-52',B:'Icom IC-9700'};
   for(const k of Object.keys(TV)){const a=n.list.filter(x=>x.r===k);a.forEach((x,i)=>{const t=TV[k][i];if(t!==undefined&&t!==x.ty){x.ty=t;const ok=t&&(t==='B'||t==='M'?RG.B:RG.H).map(r=>r.toUpperCase()).includes(String(x.rig).toUpperCase());if(!ok)x.rig=t?RV[t]:''}x.c=x.c.replace(/\/(M|P)$/,'')+(t==='M'||k==='M'?'/M':t==='P'?'/P':'')})}
@@ -6169,7 +6169,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   cmEn=(n,x)=>['NET'+(asc(n.name)?' '+asc(n.name):'')+' #'+seq(n,x),ENR[x.r]||asc(N.lb[x.r])||'Round',x.yl?'YL':'',ENT[x.ty]||'',asc(x.rig),x.tr?'TRAFFIC':'',asc(x.cm)].filter(Boolean).join(' / ');
  window.asciiCm=r=>r.cme||asc(r.cm);
  const RC={M:'#16a34a',DX:'#7c3aed',QRP:'#ea7a0c',QRO:'#dc2626',GEN:'#2563eb'},RCX=['#0d9488','#db2777','#4f46e5','#ca8a04','#0891b2'],
-  rc=k=>RC[k]||RCX[Math.abs([...k].reduce((a,c)=>a+c.charCodeAt(0),0))%RCX.length];
+  rc=k=>k==='__DX'?'#8b5cf6':RC[k]||RCX[Math.abs([...k].reduce((a,c)=>a+c.charCodeAt(0),0))%RCX.length];
  const seq=(n,x)=>n.list.filter(y=>y.r===x.r).indexOf(x)+1,
   cmTxt=(n,x)=>['#'+seq(n,x),N.lb[x.r]||x.r,x.yl?'YL':'',TYL[x.ty]||'',x.rig||'',x.tr?'TRAFFIC':'',x.cm].filter(Boolean).join(' · ');
  function toLog(n){if(n.demo)return; // upsert every check-in into the QSO LOG (QL)
@@ -6180,14 +6180,14 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   saveLog()}
  const svl=()=>{sv();if(N.cur)toLog(N.cur)};
  // ---- report ----
- const rdTop=(n,k)=>{const a=n.list.filter(x=>x.r===k).sort((x,y)=>x.t<y.t?-1:1),l=a.slice(Math.max(3,a.length-3));return{a,top:a.slice(0,3),lst:l,last:l.length?l[l.length-1]:null}},
+ const rdTop=(n,k)=>{const a=n.list.filter(x=>k==='__DX'?(x.ty==='D'||x.r==='DX'):x.r===k).sort((x,y)=>x.t<y.t?-1:1),l=a.slice(Math.max(3,a.length-3));return{a,top:a.slice(0,3),lst:l,last:l.length?l[l.length-1]:null}},
   ylList=n=>n.list.filter(x=>x.yl).sort((x,y)=>x.t<y.t?-1:1),
   one=x=>x.c+' '+hm(x.t);
  function repText(n){const s=counts(n),L=[];
   L.push('📻 สรุปการทำหน้าที่ Net OP','ข่าย: '+n.name+(n.f?' · '+n.f+' MHz':''),'วันที่ '+thDate(n.start)+' · '+hm(n.start)+'–'+hm(n.end||now())+' UTC ('+mins(n.start,n.end)+' นาที)','ผู้ควบคุมข่าย: '+(n.ncs||'-'),'');
   L.push('รวม '+s.tot+' สถานี · '+s.np+' จังหวัด · มีข่าวสาร '+s.tr);
-  L.push(s.A.map(k=>N.lb[k]+' '+s.c[k]).join(' · ')+' · YL '+s.yl,'');
-  L.push('🏅 3 สถานีแรก / สถานีสุดท้าย ของแต่ละช่วง');for(const k of s.A){const r=rdTop(n,k);if(!r.a.length)continue;L.push('▸ '+N.lb[k]+' ('+r.a.length+'): '+'แรก '+r.top.map((x,i)=>(i+1)+'. '+one(x)).join(' · ')+(r.lst.length?' | ท้าย '+r.lst.map((x,i)=>(r.a.length-r.lst.length+i+1)+'. '+one(x)).join(' · '):''))}L.push('');
+  L.push(s.A.map(k=>N.lb[k]+' '+s.c[k]).join(' · ')+' · YL '+s.yl+' · DX '+dxN(n),'');
+  L.push('🏅 3 สถานีแรก / สถานีสุดท้าย ของแต่ละช่วง');for(const k of [...s.A,'__DX']){const r=rdTop(n,k);if(!r.a.length)continue;L.push('▸ '+N.lb[k]+' ('+r.a.length+'): '+'แรก '+r.top.map((x,i)=>(i+1)+'. '+one(x)).join(' · ')+(r.lst.length?' | ท้าย '+r.lst.map((x,i)=>(r.a.length-r.lst.length+i+1)+'. '+one(x)).join(' · '):''))}L.push('');
   {const y=ylList(n);L.push('👩 สถานี YL '+y.length+' สถานี'+(y.length?': '+y.map(x=>one(x)+' ('+(N.lb[x.r]||x.r)+')').join(' · '):''),'')}
   {const m=mtx(n);L.push('📊 ประเภทสถานี: '+m.cols.map(t=>TYS[t]+' '+m.T[t]).join(' · '));for(const k of m.A){const r=m.cols.map(t=>m.M[k+'|'+t]?TYS[t]+' '+m.M[k+'|'+t]:'').filter(Boolean);if(r.length)L.push('  '+N.lb[k]+': '+r.join(' · '))}L.push('📻 ยี่ห้อวิทยุ: '+m.B.map(([b,c])=>b+' '+c).join(' · '),'')}
   L.push('จังหวัด: '+s.pv.map(([p,c])=>p+' '+c).join(' · '),'');
@@ -6201,7 +6201,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   F('500',20);T('สรุปการทำหน้าที่ Net OP',172,70,'#8fa9c8');F('700',44);T(n.name,172,118);
   F('400',20);T((n.f?n.f+' MHz · ':'')+(n.m||'FM')+' · '+thDate(n.start)+' · '+hm(n.start)+'–'+(n.end?hm(n.end):hm(now()))+' UTC ('+mins(n.start,n.end)+' นาที)',172,150,'#c9d7ea');
   MO(24);T('NCS '+(n.ncs||''),W-56,80,'#f5a524','right');
-  let y=186;const big=[['สถานีทั้งหมด',s.tot,'#4ea3ff'],['จังหวัด',s.np,'#2fbf71'],['YL',s.yl,'#d9478f'],['ข่าวสาร',s.tr,'#f5a524']],bw=(W-112-30)/4;
+  let y=186;const big=[['สถานีทั้งหมด',s.tot,'#4ea3ff'],['จังหวัด',s.np,'#2fbf71'],['YL',s.yl,'#d9478f'],['DX',dxN(n),'#a78bfa'],['ข่าวสาร',s.tr,'#f5a524']],bw=(W-112-40)/5;
   big.forEach(([l,v,c],i)=>{const x=56+i*(bw+10);RR(x,y,bw,120,16,'#13283f');F('500',18);T(l,x+bw/2,y+36,'#a9bdd6','center');F('700',56);T(String(v),x+bw/2,y+100,c,'center')});
   y+=160;F('700',24);T('แยกตามช่วงเช็คเน็ต',56,y);y+=16;
   const A=s.A,cw=(W-112-(A.length-1)*10)/A.length;
@@ -6212,7 +6212,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   A.forEach((k,r)=>{const yy=y+64+r*36;F('700',19);T(N.lb[k],76,yy,rc(k));let tt=0;cols.forEach((t,j)=>{const v=m.M[k+'|'+t]||0;tt+=v;F(v?'700':'400',19);T(v?String(v):'·',56+c0+cwm*j+cwm/2,yy,v?'#e6eef8':'#4b6584','center')});F('700',19);T(String(tt),56+c0+cwm*cols.length+cwm/2,yy,'#ffd27a','center')});
   {const yy=y+64+A.length*36;F('700',19);T('รวม',76,yy,'#ffd27a');cols.forEach((t,j)=>T(String(m.T[t]),56+c0+cwm*j+cwm/2,yy,'#ffd27a','center'));T(String(n.list.length),56+c0+cwm*cols.length+cwm/2,yy,'#ffd27a','center')}
   y+=40+36*(A.length+1)+40;F('700',24);T('3 สถานีแรก | 3 สถานีสุดท้าย',56,y);y+=6;
-  for(const k of A){const r=rdTop(n,k);if(!r.a.length)continue;y+=38;F('700',19);T(N.lb[k],56,y,rc(k));
+  for(const k of [...A,'__DX']){const r=rdTop(n,k);if(!r.a.length)continue;y+=38;F('700',19);T(N.lb[k],56,y,rc(k));
    const seg=(arr,x0,st)=>{let x=x0;MO(15);for(const[j,z]of arr.entries()){const t=(st+j)+' '+z.c+(z.yl?' YL':'');const w=g.measureText(t).width+14;RR(x,y-21,w,29,7,rc(k)+'55');T(t,x+7,y-1,'#fff');x+=w+5}return x};
    const x1=seg(r.top,150,1);if(r.lst.length){F('700',18);T('|',x1+3,y-2,'#8fa9c8');seg(r.lst,x1+16,r.a.length-r.lst.length+1)}}
   const fit=(t,mw)=>{while(g.measureText(t).width>mw&&t.includes(' · '))t=t.slice(0,t.lastIndexOf(' · '))+' …';return t};
@@ -6247,7 +6247,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   '</tbody></table></div>'+
   '<div class="ncsum"><span>'+s.tot+' สถานี · '+s.np+' จังหวัด · ข่าวสาร '+s.tr+' · YL '+s.yl+'</span><span class="ncsr"><button id="ncupd" class="sm">อัปเดตชื่อ / QTH / Grid จาก QRZ</button><button id="ncx" class="ncred2">ปิดข่าย</button></span></div></div>';
   bind()}
- const TYK=['B','M','H','P','D',''],TYS={B:'Fixed',M:'Mobile',H:'HT',P:'Portable',D:'DX','':'ไม่ระบุ'},
+ const dxN=n=>n.list.filter(x=>x.ty==='D'||x.r==='DX').length,TYK=['B','M','H','P','D',''],TYS={B:'Fixed',M:'Mobile',H:'HT',P:'Portable',D:'DX','':'ไม่ระบุ'},
   brand=r=>{r=String(r||'').trim();if(!r)return'ไม่ระบุ';const b=r.split(/\s+/)[0].toUpperCase();return/^(IC|ID)-/.test(b)?'ICOM':/^(FT|FTM)-/.test(b)?'YAESU':/^(TM|TH)-/.test(b)?'KENWOOD':/^UV-/.test(b)?'BAOFENG':b},
   mtx=n=>{const A=n.act?ord().filter(k=>n.act.includes(k)):ord(),M={},T={},B={};for(const x of n.list){const t=TYK.includes(x.ty||'')?(x.ty||''):'';M[x.r+'|'+t]=(M[x.r+'|'+t]||0)+1;T[t]=(T[t]||0)+1;const b=brand(x.rig);B[b]=(B[b]||0)+1}
    return{A,M,T,cols:TYK.filter(t=>T[t]),B:Object.entries(B).sort((a,b)=>b[1]-a[1])}};
@@ -6259,9 +6259,9 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
  function sumHTML(n,live){const s=counts(n);
   return'<div class="pn ncrep"><div class="ncrh"><b>สรุปการทำหน้าที่ Net OP</b><div>'+esc(n.name)+(n.f?' · '+esc(n.f)+' MHz':'')+'</div><div class="mu">'+thDate(n.start)+' · ' +hm(n.start)+'–'+(n.end?hm(n.end):'ตอนนี้ '+hm(now()))+' UTC ('+mins(n.start,n.end)+' นาที) · ผู้ควบคุมข่าย '+esc(n.ncs)+'</div></div>'+
   '<div class="ncbig"><div><span>รวมทั้งหมด</span><b>'+s.tot+'</b></div><div><span>จังหวัด</span><b>'+s.np+'</b></div><div><span>มีข่าวสาร</span><b>'+s.tr+'</b></div></div>'+
-  mtxHTML(n,s)+'<div class="ncsm">'+s.A.map(k=>'<div><span>'+esc(N.lb[k])+'</span><b>'+s.c[k]+'</b></div>').join('')+'<div class="yl"><span>YL</span><b>'+s.yl+'</b></div></div>'+
+  mtxHTML(n,s)+'<div class="ncsm">'+s.A.map(k=>'<div><span>'+esc(N.lb[k])+'</span><b>'+s.c[k]+'</b></div>').join('')+'<div class="yl"><span>YL</span><b>'+s.yl+'</b></div><div class="dx"><span>DX</span><b>'+dxN(n)+'</b></div></div>'+
   '<div class="mu">จังหวัดที่เข้าร่วม</div><div>'+s.pv.map(([p,c])=>esc(p)+' '+c).join(' · ')+'</div>'+
-  '<div class="mu">3 สถานีแรก / 3 สถานีสุดท้าย ของแต่ละช่วง</div><div class="nctop">'+s.A.map(k=>{const r=rdTop(n,k);if(!r.a.length)return'';const sp=(x,no,c)=>'<span class="'+c+'"><i>'+no+'</i>'+esc(x.c)+(x.yl?' <em>YL</em>':'')+' <u>'+hm(x.t)+'</u></span>';return'<div style="--rc:'+rc(k)+'"><b style="color:'+rc(k)+'">'+esc(N.lb[k])+' <span class="mu">('+r.a.length+')</span></b><div class="nctr"><span class="ntl">แรก</span>'+r.top.map((x,i)=>sp(x,i+1,'fst')).join('')+'</div>'+(r.lst.length?'<div class="nctr"><span class="ntl">ท้าย</span>'+r.lst.map((x,i)=>sp(x,r.a.length-r.lst.length+i+1,'lst')).join('')+'</div>':'')+'</div>'}).join('')+'</div>'+
+  '<div class="mu">3 สถานีแรก / 3 สถานีสุดท้าย ของแต่ละช่วง</div><div class="nctop">'+[...s.A,'__DX'].map(k=>{const r=rdTop(n,k);if(!r.a.length)return'';const sp=(x,no,c)=>'<span class="'+c+'"><i>'+no+'</i>'+esc(x.c)+(x.yl?' <em>YL</em>':'')+' <u>'+hm(x.t)+'</u></span>';return'<div style="--rc:'+rc(k)+'"><b style="color:'+rc(k)+'">'+esc(N.lb[k])+' <span class="mu">('+r.a.length+')</span></b><div class="nctr"><span class="ntl">แรก</span>'+r.top.map((x,i)=>sp(x,i+1,'fst')).join('')+'</div>'+(r.lst.length?'<div class="nctr"><span class="ntl">ท้าย</span>'+r.lst.map((x,i)=>sp(x,r.a.length-r.lst.length+i+1,'lst')).join('')+'</div>':'')+'</div>'}).join('')+'</div>'+
   '<div class="mu">สถานี YL ('+ylList(n).length+')</div><div class="ncyls">'+(ylList(n).map(x=>'<span><em>YL</em>'+esc(x.c)+' <u>'+hm(x.t)+' UTC · '+esc(N.lb[x.r]||x.r)+'</u></span>').join('')||'<span class="mu">ไม่มี</span>')+'</div>'+
   '<div class="mu">รายชื่อตามลำดับเช็คอิน</div><div class="mono" style="font-size:13px">'+n.list.map(x=>esc(x.c)+(x.yl?'(YL)':'')).join(' · ')+'</div>'+
   (live?'<div class="ncbtn"><button id="lvtxt" class="ncline">คัดลอกส่ง LINE</button><button id="lvimg">บันทึกเป็นรูปภาพ</button><button id="ncsvx">ปิดหน้าสรุป</button></div>':'<div class="ncbtn"><button data-rp="txt" class="ncline">คัดลอกส่ง LINE</button><button data-rp="img">บันทึกเป็นรูปภาพ</button><button data-rp="prt">พิมพ์ / PDF</button><button data-rp="zip">eQSL ทั้งข่าย (ZIP)</button><button data-rp="qrz" class="pri">ส่งขึ้น QRZ ('+s.tot+')</button></div>')+'<div id="ncmsg" class="mu"></div></div>'}
