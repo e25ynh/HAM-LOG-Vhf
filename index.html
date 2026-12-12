@@ -402,6 +402,7 @@ header{border-image:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac
 body.nof-nc #nnc,body.nof-asl #nav button[data-t="soon:ASL"],body.nof-ds #nav button[data-t="soon:DSTAR"]{display:none!important}
 .ftp label{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;cursor:pointer}.ftp label input{width:20px;height:20px}.ftp label b{display:block}.ftp label small{color:var(--mu)}
 .dsd .oaside{display:flex!important;flex-direction:column}.dsd .oaside>.oab:last-child{flex:1;min-height:0;overflow:auto}.lkc{border:2px solid #b91c1c!important}.lkc.on{border-color:#22c55e!important}.lkc .oah{display:flex;justify-content:space-between;align-items:center}.lkc .oah em{font-style:normal;font-size:12px;color:#f87171}.lkc.on .oah em{color:#4ade80}.lkc .lkb{display:flex;align-items:baseline;gap:4px;margin-top:4px;font-family:ui-monospace,Menlo,Consolas,monospace}.lkc .lk1{font-size:28px;font-weight:700;color:#94a3b8}.lkc .lk2{font-size:42px;font-weight:800;color:#fbbf24;line-height:1.1}.lkc .lk3{font-size:22px;font-weight:700;background:#1e3a5f;color:#bfdbfe;padding:0 10px;border-radius:6px;margin-left:8px}.lkc .lkno{font-size:26px;color:#64748b}.lkc .lkt{font-size:12px;color:#94a3b8;margin-top:2px}.oas .lnk{color:#4ade80;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ncrst{display:inline-flex;gap:6px;align-items:center}.ncrst label{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mu,#7f97b2)}.ncrst input{width:52px!important;text-align:center}
 </style>
 </head>
 <body>
@@ -921,7 +922,7 @@ const R={};for(const k in M)R[M[k]]=k;
 let S={tone:700,auto:true,ch:'mix',dev:'',my:{},ps:[],cur:'',mode:'cq',gr:'',rs:'599',tt:'CQ CQ DE HS0ABC K'};
 try{Object.assign(S,JSON.parse(localStorage.getItem('hlvc')||'{}'))}catch(e){}
 if(S.my&&S.my.wx==='RAIN')S.my.wx='RAINY';
-const VER='2.5 · 2026-12-12';
+const VER='2.6 · 2026-12-12';
 const save=()=>{try{localStorage.setItem('hlvc',JSON.stringify(S))}catch(e){}};
 // ---- editions (รุ่น): Standard=VOICE · Plus=+CW · Pro=+DIGITAL · Ultimate=+SATELLITE ; unlocked by a signed key bound to the callsign ----
 const ED_PUB={"kty":"EC","x":"hkg1ObxqZdpiZk-OK94gIz_Dpkas1auP51b0hriWZDI","y":"uPCAm2i8pWxZ1l1G1659VyDVwU3OmZixiiDqeWo5VqU","crv":"P-256"};
@@ -5912,7 +5913,7 @@ nav button[data-t=pnc]{--nc:#f59e0b}
 .ncch b{font-weight:500;padding:2px 4px}
 .ncch{border-color:var(--rc);color:var(--rc);border-width:2px}.ncch.on{background:var(--rc);border-color:var(--rc);color:#fff}
 .ncl{background:none;border:0;color:inherit;opacity:.55;cursor:pointer;font:inherit;padding:0 3px}.ncl:hover{opacity:1}
-.ncin{display:grid;grid-template-columns:minmax(150px,1.2fr) 64px auto minmax(130px,.9fr) minmax(130px,1fr) minmax(110px,1.4fr) auto;gap:8px}
+.ncin{display:grid;grid-template-columns:minmax(150px,1.2fr) auto auto minmax(130px,.9fr) minmax(130px,1fr) minmax(110px,1.4fr) auto;gap:8px}
 #ncc{font-size:18px;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
 .ncyl{border:1px solid var(--ln);background:var(--rs);color:var(--mu);border-radius:10px;padding:0 12px;cursor:pointer;font:inherit}
 .ncyl.on{background:#9d2a6c;border-color:#9d2a6c;color:#fff}
@@ -5943,7 +5944,7 @@ nav button[data-t=pnc]{--nc:#f59e0b}
 .nchl{display:grid;gap:4px}
 .nchr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:6px 10px;border:1px solid var(--ln);border-radius:10px;cursor:pointer;font-size:13.5px}
 .nchr.on{border-color:var(--ac)}.nchr span{color:var(--mu)}
-@media (max-width:800px){.nch{grid-template-columns:repeat(2,minmax(0,1fr))}.ncin{grid-template-columns:1fr 64px auto}.ncin #nct,.ncin #ncg{grid-column:span 1}.ncin #ncm{grid-column:1/-1}}
+@media (max-width:800px){.nch{grid-template-columns:repeat(2,minmax(0,1fr))}.ncin{grid-template-columns:1fr auto auto}.ncin #nct,.ncin #ncg{grid-column:span 1}.ncin #ncm{grid-column:1/-1}}
 .ncak{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .ncakl{display:inline-flex;flex-direction:row;align-items:center;gap:6px;color:var(--tx);font-size:14px}
 .ncakl input{width:auto}
@@ -6062,7 +6063,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   const n=N.cur;if(!n)return;const ci=$('#ncc'),c=(ci.value||'').toUpperCase().replace(/\s+/g,'');
   if(!c){ci.focus();return}
   
-  const x={c,t:now(),n:'',p:'',rs:($('#ncr').value||'59').trim(),f:(()=>{try{const v=mhz(typeof curFreq==='function'?curFreq():'');return parseFloat(v)>0?v:''}catch(e){return''}})(),ty:$('#nct').value,rig:($('#ncg').value||'').trim(),cm:($('#ncm').value||'').trim(),yl:$('#ncy').classList.contains('on')||ylHas(c),tr:false,sp:false,r:''};
+  const x={c,t:now(),n:'',p:'',rs:($('#ncr').value||'59').trim(),rr:(($('#ncrr')||{}).value||'59').trim(),f:(()=>{try{const v=mhz(typeof curFreq==='function'?curFreq():'');return parseFloat(v)>0?v:''}catch(e){return''}})(),ty:$('#nct').value,rig:($('#ncg').value||'').trim(),cm:($('#ncm').value||'').trim(),yl:$('#ncy').classList.contains('on')||ylHas(c),tr:false,sp:false,r:''};
   const b0=c.replace(/\/.*$/,''),mem=N.st[b0];if(mem){if(!x.ty)x.ty=/\/(M|MM|AM)$/i.test(c)?'M':mem.ty;if(!x.rig&&x.ty===mem.ty)x.rig=mem.rig}
   if(!x.ty&&/\/(M|MM|AM)$/i.test(c))x.ty='M';if(!x.ty&&/\/P$/i.test(c))x.ty='P';
   x.r=(x.ty==='M'||/\/(M|MM|AM)$/i.test(c))&&isOn('M')?'M':x.ty==='H'&&isOn('QRP')?'QRP':base();
@@ -6093,7 +6094,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   qzBar=()=>qzLive()?'<span class="ncqs ok">● QRZ พร้อม</span><span class="mu">พิมพ์นามเรียกขาน ระบบจะดึงข้อมูลจาก QRZ ให้ดูก่อนเช็คอิน</span>':'<span class="ncqs">● ยังไม่ได้เข้าระบบ QRZ</span><span class="mu">Name / Country / QTH / Grid จะว่าง</span><button class="sm" id="ncqzs">ตั้งค่า QRZ</button>';
  let pvT=0,pvC='',LASTX=null;
  function lastPop(){const el=$('#ncqz');if(!el||!LASTX||!N.cur)return;const x=LASTX,n=N.cur;
-  el.innerHTML='<div class="nclp" style="--rc:'+rc(x.r)+'"><div class="nclh"><span class="ok">✓ เช็คอินแล้ว</span><b>'+esc(x.c)+'</b>'+(x.yl?'<span class="ylb">YL</span>':'')+'<span class="ncrt">'+esc(N.lb[x.r]||x.r)+' #'+seq(n,x)+'</span><span class="mu">'+hm(x.t)+' UTC</span><button class="sm" id="nclpx" aria-label="ปิด">✕</button></div><div class="nclb"><span><small>Name</small>'+esc(x.n||'…')+'</span><span><small>QTH</small>'+esc(x.q||'-')+'</span><span><small>จังหวัด</small>'+esc(x.p||'-')+'</span><span><small>Station</small>'+esc(TYL[x.ty]||'-')+'</span><span><small>Rig</small>'+esc(x.rig||'-')+'</span><span><small>RST</small>'+esc(x.rs)+'</span>'+(x.cm?'<span class="w"><small>Note</small>'+esc(x.cm)+'</span>':'')+(x.tr?'<span><small>ข่าวสาร</small>มี</span>':'')+'</div></div>';
+  el.innerHTML='<div class="nclp" style="--rc:'+rc(x.r)+'"><div class="nclh"><span class="ok">✓ เช็คอินแล้ว</span><b>'+esc(x.c)+'</b>'+(x.yl?'<span class="ylb">YL</span>':'')+'<span class="ncrt">'+esc(N.lb[x.r]||x.r)+' #'+seq(n,x)+'</span><span class="mu">'+hm(x.t)+' UTC</span><button class="sm" id="nclpx" aria-label="ปิด">✕</button></div><div class="nclb"><span><small>Name</small>'+esc(x.n||'…')+'</span><span><small>QTH</small>'+esc(x.q||'-')+'</span><span><small>จังหวัด</small>'+esc(x.p||'-')+'</span><span><small>Station</small>'+esc(TYL[x.ty]||'-')+'</span><span><small>Rig</small>'+esc(x.rig||'-')+'</span><span><small>RST ส่ง / รับ</small>'+esc(x.rs)+' / '+esc(x.rr||'59')+'</span>'+(x.cm?'<span class="w"><small>Note</small>'+esc(x.cm)+'</span>':'')+(x.tr?'<span><small>ข่าวสาร</small>มี</span>':'')+'</div></div>';
   const b=$('#nclpx');if(b)b.onclick=()=>{LASTX=null;preview('')}}
  function preview(v){const el=$('#ncqz');if(!el)return;const b=(v||'').replace(/\/.*$/,'');clearTimeout(pvT);
   if(!b&&LASTX){lastPop();return}
@@ -6238,12 +6239,12 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   const s=counts(n);
   P.innerHTML='<div class="pn nch"><div><span class="mu">ชื่อข่าย</span><b>'+esc(n.name)+'</b></div><div><span class="mu">ความถี่</span><b class="mono">'+esc(n.f||'-')+'</b></div><div><span class="mu">ผู้ควบคุมข่าย</span><b class="mono">'+esc(n.ncs||(S.my&&S.my.call)||'-')+'</b></div><div><span class="mu">จังหวัดข่าย</span><b>'+esc(n.prov||'-')+'</b></div><div><span class="mu">เริ่ม (UTC)</span><b>'+hm(n.start)+' · '+mins(n.start)+' นาที</b></div>'+CKH()+'<button id="ncsv" class="ncsumb">สรุปข่าย</button></div>'+(SUMV?'<div id="ncsvp">'+sumHTML(n,1)+'</div>':'')+
   '<div class="pn"><div class="ncrd"><span class="mu">กำลังเรียกช่วง</span>'+act().map((k,i)=>'<span class="ncch'+(n.rd===k?' on':'')+'" data-k="'+k+'" style="--rc:'+rc(k)+'"><button class="ncl" data-mv="'+i+',-1" title="เลื่อนซ้าย">‹</button><b>'+(i+1)+' · '+esc(N.lb[k])+' ('+s.c[k]+')</b><button class="ncl" data-mv="'+i+',1" title="เลื่อนขวา">›</button></span>').join('')+'<button id="ncadd" class="sm">+ ช่วง</button><button id="ncact" class="sm" title="เลือกช่วงที่ใช้ในข่ายนี้">Active ช่วง</button></div>'+
-  '<div class="ncin"><input id="ncc" placeholder="Callsign + Enter" autocomplete="off" spellcheck="false"><input id="ncr" value="59" title="RST" style="width:70px"><button id="ncy" class="ncyl" title="สถานี YL">YL</button>'+tySel('','nct')+'<input id="ncg" list="ncrl" placeholder="Rig" autocomplete="off"><datalist id="ncrl">'+rigOpts()+'</datalist><input id="ncm" placeholder="Note" autocomplete="off"><button id="ncgo" class="pri">Check in</button></div><div id="ncqz" class="ncqz">'+qzBar()+'</div><div id="ncmsg" class="mu"></div>'+
+  '<div class="ncin"><input id="ncc" placeholder="Callsign + Enter" autocomplete="off" spellcheck="false"><span class="ncrst"><label>ส่ง<input id="ncr" value="59" title="RST ส่ง: สัญญาณของเขาที่เรารับได้"></label><label>รับ<input id="ncrr" value="59" title="RST รับ: สัญญาณของเราที่เขารีพอร์ตมา"></label></span><button id="ncy" class="ncyl" title="สถานี YL">YL</button>'+tySel('','nct')+'<input id="ncg" list="ncrl" placeholder="Rig" autocomplete="off"><datalist id="ncrl">'+rigOpts()+'</datalist><input id="ncm" placeholder="Note" autocomplete="off"><button id="ncgo" class="pri">Check in</button></div><div id="ncqz" class="ncqz">'+qzBar()+'</div><div id="ncmsg" class="mu"></div>'+
   '<div class="ncw"><table class="nct"><thead><tr><th>Qso Date (UTC)</th><th>Callsign</th><th>Freq</th><th>Band</th><th>Mode</th><th>Name</th><th>Country</th><th>QTH</th><th>S</th><th>R</th><th>Grid</th><th>Comment</th><th>ข่าวสาร</th><th></th></tr></thead><tbody>'+
   act().map(k=>{const a=n.list.map((x,i)=>[x,i]).filter(([x])=>x.r===k);if(!a.length)return'';
    const fr=mhz(n.f),bn=typeof bandOf==='function'?bandOf(parseFloat(fr)):'';
    return'<tr class="ncg" style="--rc:'+rc(k)+'"><td colspan="14">'+esc(N.lb[k])+' · '+a.length+'</td></tr>'+a.map(([x,i])=>{const fr=x.f||mhz(n.f),bn=typeof bandOf==='function'?bandOf(parseFloat(fr)):'';const rk=a.findIndex(([y])=>y===x),fl=rk<3?'fst':rk>=Math.max(3,a.length-3)?'lst':'';return'<tr data-i="'+i+'" class="ncrow '+fl+'" style="--rc:'+rc(k)+'"><td>'+(fl?'<i class="ncno">'+(rk+1)+'</i>':'<i class="ncno o">'+(rk+1)+'</i>')+x.t.slice(8,10)+'/'+x.t.slice(5,7)+' '+hm(x.t)+'</td><td class="ncs">'+esc(x.c)+' <button class="ylt'+(x.yl?' on':'')+'" data-f="yl" title="'+(x.yl?'สถานี YL (กดเพื่อเอาออก)':'กดเพื่อติดป้าย YL')+'">YL</button></td><td>'+esc(fr)+'</td><td>'+esc(bn)+'</td><td>'+esc(n.m||'FM')+'</td><td>'+esc(x.n||'…')+'</td><td>'+esc(x.co||'')+'</td><td>'+esc(x.q||'')+'</td><td>'+esc(x.rs)+'</td><td>'+esc(x.rr||'59')+'</td><td>'+esc(x.g||'')+'</td><td class="nccm"><span>'+esc(cmTxt(n,x))+'</span> <button class="nced" data-f="ed" title="แก้ประเภทสถานี / เครื่อง / ช่วง / หมายเหตุ">✎</button></td><td><button class="nct1'+(x.tr?' on':'')+'" data-f="tr">'+(x.tr?'มี':'–')+'</button></td><td><button class="ncdel" data-f="del" title="ลบสถานีนี้">✕</button></td></tr>'+
-    (x._ed?'<tr class="ncedr" data-i="'+i+'"><td colspan="14"><div class="ncst">'+tySel(x.ty)+'<input class="ncrg" list="ncrl" value="'+esc(x.rig||'')+'" placeholder="Rig"><select class="ncrs">'+act().map(r=>'<option value="'+r+'"'+(r===x.r?' selected':'')+'>'+esc(N.lb[r])+'</option>').join('')+'</select><input class="ncce" value="'+esc(x.cm)+'" placeholder="Note"><button class="pri sm" data-f="ed">เสร็จ</button></div></td></tr>':'')}).join('')}).join('')+
+    (x._ed?'<tr class="ncedr" data-i="'+i+'"><td colspan="14"><div class="ncst">'+tySel(x.ty)+'<input class="ncrg" list="ncrl" value="'+esc(x.rig||'')+'" placeholder="Rig"><select class="ncrs">'+act().map(r=>'<option value="'+r+'"'+(r===x.r?' selected':'')+'>'+esc(N.lb[r])+'</option>').join('')+'</select><span class="ncrst"><label>ส่ง<input class="ncrs1" value="'+esc(x.rs||'59')+'"></label><label>รับ<input class="ncrr1" value="'+esc(x.rr||'59')+'"></label></span><input class="ncce" value="'+esc(x.cm)+'" placeholder="Note"><button class="pri sm" data-f="ed">เสร็จ</button></div></td></tr>':'')}).join('')}).join('')+
   '</tbody></table></div>'+
   '<div class="ncsum"><span>'+s.tot+' สถานี · '+s.np+' จังหวัด · ข่าวสาร '+s.tr+' · YL '+s.yl+'</span><span class="ncsr"><button id="ncupd" class="sm">อัปเดตชื่อ / QTH / Grid จาก QRZ</button><button id="ncx" class="ncred2">ปิดข่าย</button></span></div></div>';
   bind()}
@@ -6278,7 +6279,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
   qa('[data-hd]').forEach(b=>b.onclick=()=>{if(!confirm('ลบประวัติข่ายนี้? (QSO ใน QSO LOG ยังอยู่)'))return;N.hist=N.hist.filter(h=>h.id!==+b.dataset.hd);if(VIEW===+b.dataset.hd)VIEW=null;sv();draw()});
   qa('[data-rp]').forEach(b=>b.onclick=()=>{const h=N.hist.find(x=>x.id===VIEW);if(!h)return;const k=b.dataset.rp;
    if(k==='txt')navigator.clipboard.writeText(repText(h)).then(()=>msg('คัดลอกแล้ว · วางใน LINE ได้เลย'),()=>msg('คัดลอกไม่ได้'));
-   if(k==='img')repImg(h);if(k==='prt')repPrint(h);if(k==='qrz')repQrz(h);if(k==='zip')eqslZip(h.demo?h.list.map(x=>({c:x.c,d:x.t.slice(0,10),t:x.t.slice(11,19),f:x.f||mhz(h.f),b:typeof bandOf==='function'?bandOf(parseFloat(x.f||mhz(h.f))):'',m:h.m||'FM',rs:x.rs,rr:'59',n:x.n,q:x.q})):LOG.filter(r=>r.net===h.id),asc(h.name).replace(/\s+/g,'_')||'NET',msg)});
+   if(k==='img')repImg(h);if(k==='prt')repPrint(h);if(k==='qrz')repQrz(h);if(k==='zip')eqslZip(h.demo?h.list.map(x=>({c:x.c,d:x.t.slice(0,10),t:x.t.slice(11,19),f:x.f||mhz(h.f),b:typeof bandOf==='function'?bandOf(parseFloat(x.f||mhz(h.f))):'',m:h.m||'FM',rs:x.rs,rr:x.rr||'59',n:x.n,q:x.q})):LOG.filter(r=>r.net===h.id),asc(h.name).replace(/\s+/g,'_')||'NET',msg)});
   if(!n)return;
   q('#ncx').onclick=closeNet;
   if(q('#lvtxt'))q('#lvtxt').onclick=()=>navigator.clipboard.writeText(repText(n)).then(()=>msg('คัดลอกสรุปแล้ว'),()=>msg('คัดลอกไม่ได้'));
@@ -6301,6 +6302,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
    if(g('.ncty'))g('.ncty').onchange=e=>{x.ty=e.target.value;if(x.ty==='M'&&isOn('M'))x.r='M';else if(x.ty==='H'&&isOn('QRP'))x.r='QRP';remSt(x);svl();draw()};
    if(g('.ncrg')){g('.ncrg').onfocus=()=>{q('#ncrl').innerHTML=rigOpts(x.ty)};g('.ncrg').onchange=e=>{x.rig=e.target.value.trim();remSt(x);svl()}}
    if(g('.ncce'))g('.ncce').onchange=e=>{x.cm=e.target.value.trim();svl()};
+   if(g('.ncrs1'))g('.ncrs1').onchange=e=>{x.rs=e.target.value.trim()||'59';svl()};if(g('.ncrr1'))g('.ncrr1').onchange=e=>{x.rr=e.target.value.trim()||'59';svl()};
    if(g('.ncrs'))g('.ncrs').onchange=e=>{x.r=e.target.value;svl();draw()};
    tr.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;
     if(f==='ed'){x._ed=!x._ed;draw();return}
@@ -6315,7 +6317,7 @@ select#nct:has(option[value=""]:checked){color:var(--mu)}
 const B='http://127.0.0.1:7380',esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=`.nmw{margin-bottom:14px}.nmw .nmh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.nmw .nmh h2{margin:0}.nmw .nmh .mu{font-size:13px}
 .nmsw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;margin-left:auto}.nmsw input{width:18px;height:18px}
-.nmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:12px}
+.nmg[hidden]{display:none!important}.nmg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:12px}
 .nmc{background:#050b14;border:1px solid #1e2a3a;border-radius:12px;padding:12px 14px;color:#dbe7f5;min-width:0}
 .nmt{display:flex;justify-content:space-between;align-items:center;gap:8px}.nmt b{font-size:15px}
 .nmp{font-size:12px;border:1px solid #475569;color:#94a3b8;border-radius:999px;padding:1px 10px;white-space:nowrap}.nmp.on{border-color:#22c55e;color:#4ade80}
